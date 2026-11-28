@@ -2,6 +2,7 @@ package com.bookapp.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import com.bookapp.exception.BookNotFoundException;
 import com.bookapp.model.Book;
@@ -40,8 +41,14 @@ public class BookServiceImpl implements IBookService{
 
 	@Override
 	public List<Book> getByPriceLessThan(double price) throws BookNotFoundException {
-		// TODO Auto-generated method stub
-		return null;
+		List<Book> books =  BookDetails.showBooks();
+		List<Book> booksByPrice = books.stream()
+				.filter(book->book.getPrice()<price)
+		        .collect(Collectors.toList());
+		if(booksByPrice.isEmpty()) {
+			throw new BookNotFoundException("book with this lesser price not found");
+		}
+		return booksByPrice;
 	}
 
 	@Override
@@ -58,8 +65,12 @@ public class BookServiceImpl implements IBookService{
 
 	@Override
 	public Book getById(int bookId) throws BookNotFoundException {
-		// TODO Auto-generated method stub
-		return null;
+		List<Book> books =  BookDetails.showBooks();
+		Book nbook = books.stream()
+				    .filter(book->book.getBookId()==bookId)
+				    .findFirst()
+				    .orElseThrow(()-> new BookNotFoundException("inavlie ID"));
+		return nbook;
 	}
 
 }
