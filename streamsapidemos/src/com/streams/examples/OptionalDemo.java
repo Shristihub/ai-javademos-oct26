@@ -44,7 +44,7 @@ public class OptionalDemo {
 		
 		System.out.println();
 		// throw exception 
-		// if value is present return it else return a substitute value
+		// if value is present return it else throw exception
 		str1 = names.stream()
 						.filter(str->str.startsWith("J"))
 						.findFirst()

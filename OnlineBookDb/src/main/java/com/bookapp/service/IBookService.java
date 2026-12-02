@@ -16,7 +16,7 @@ public interface IBookService {
 	// user
 	List<Book> getAll();
 	List<Book> getByAuthorContains(String author)throws BookNotFoundException;
-	List<Book> getByCategory(String category) throws BookNotFoundException;
+	List<String> getByCategory(String category) throws BookNotFoundException;
 	List<Book> getByPriceLessThan(double price) throws BookNotFoundException;
 	List<Book> getByAuthorContainsAndCategory(String author, String category) throws BookNotFoundException;
 	

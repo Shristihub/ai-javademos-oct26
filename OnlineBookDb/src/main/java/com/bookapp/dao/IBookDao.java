@@ -1,8 +1,8 @@
 package com.bookapp.dao;
 
 import java.util.List;
+import java.util.Optional;
 
-import com.bookapp.exception.BookNotFoundException;
 import com.bookapp.model.Book;
 
 public interface IBookDao {
@@ -11,13 +11,13 @@ public interface IBookDao {
 		void addBook(Book book);
 		void updateBook(int bookId, double price);
 		void deleteById(int bookId);
-		Book findById(int bookId) throws BookNotFoundException;
+		Optional<Book> findById(int bookId) ;
 
 		// user
 		List<Book> findAll();
-		List<Book> findByAuthorContains(String author)throws BookNotFoundException;
-		List<Book> findByCategory(String category) throws BookNotFoundException;
-		List<Book> findByPriceLessThan(double price) throws BookNotFoundException;
-		List<Book> findByAuthorContainsAndCategory(String author, String category) throws BookNotFoundException;
+		List<Book> findByAuthorContains(String author);
+		List<Book> findByCategory(String category) ;
+		List<Book> findByPriceLessThan(double price) ;
+		List<Book> findByAuthorContainsAndCategory(String author, String category) ;
 		
 }
